@@ -1,0 +1,8 @@
+node_modules
+.next
+.env.local
+tsconfig.tsbuildinfo
+scripts/.osm-raw.json
+scripts/.cache
+scripts/logs
+exports

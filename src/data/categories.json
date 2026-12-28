@@ -1,0 +1,1060 @@
+{
+  "parents": [
+    {
+      "id": "govt",
+      "name": "Government and civic",
+      "te": "ప్రభుత్వ కార్యాలయాలు",
+      "children": [
+        {
+          "id": "govt-office",
+          "name": "Government office",
+          "te": "ప్రభుత్వ కార్యాలయం",
+          "aka": [
+            "office",
+            "mro",
+            "vro",
+            "deo",
+            "tahsildar",
+            "mandal"
+          ]
+        },
+        {
+          "id": "revenue",
+          "name": "Revenue office (MRO, RDO)",
+          "te": "రెవెన్యూ",
+          "aka": [
+            "mro",
+            "vro",
+            "rdo",
+            "tahsil",
+            "revenue"
+          ]
+        },
+        {
+          "id": "collectorate",
+          "name": "Collector office",
+          "te": "కలెక్టరేట్",
+          "aka": [
+            "collectorate",
+            "district",
+            "collector"
+          ]
+        },
+        {
+          "id": "police",
+          "name": "Police station",
+          "te": "పోలీస్ స్టేషన్",
+          "aka": [
+            "police",
+            "si",
+            "circle office"
+          ]
+        },
+        {
+          "id": "electricity",
+          "name": "Electricity office",
+          "te": "విద్యుత్ కార్యాలయం",
+          "aka": [
+            "cess",
+            "current",
+            "tgnpdcl",
+            "power",
+            "transco",
+            "bill"
+          ]
+        },
+        {
+          "id": "welfare",
+          "name": "Welfare office",
+          "te": "సంక్షేమ శాఖ",
+          "aka": [
+            "welfare",
+            "bc",
+            "sc",
+            "st",
+            "minority"
+          ]
+        },
+        {
+          "id": "ration",
+          "name": "Ration shop",
+          "te": "రేషన్ దుకాణం",
+          "aka": [
+            "pds",
+            "public distribution",
+            "fair price"
+          ]
+        },
+        {
+          "id": "postoffice",
+          "name": "Post office",
+          "te": "పోస్టాఫీసు",
+          "aka": [
+            "post",
+            "courier"
+          ]
+        },
+        {
+          "id": "bank",
+          "name": "Bank and ATM",
+          "te": "బ్యాంకు",
+          "aka": [
+            "atm",
+            "sbi",
+            "bank"
+          ]
+        },
+        {
+          "id": "court",
+          "name": "Court",
+          "te": "కోర్టు",
+          "aka": [
+            "court",
+            "judge"
+          ]
+        },
+        {
+          "id": "fire-station",
+          "name": "Fire station",
+          "te": "అగ్నిమాపక కేంద్రం",
+          "aka": [
+            "fire",
+            "fire brigade",
+            "emergency"
+          ]
+        },
+        {
+          "id": "municipal",
+          "name": "Municipal office",
+          "te": "మున్సిపాలిటీ",
+          "aka": [
+            "municipality",
+            "municipal",
+            "ward office",
+            "water supply",
+            "gram panchayat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "name": "Health",
+      "te": "ఆరోగ్యం",
+      "children": [
+        {
+          "id": "hospital",
+          "name": "Hospital",
+          "te": "ఆసుపత్రి",
+          "aka": [
+            "hospitals",
+            "emergency",
+            "nursing home"
+          ]
+        },
+        {
+          "id": "clinic",
+          "name": "Clinic and doctor",
+          "te": "క్లినిక్",
+          "aka": [
+            "doctor",
+            "clinic",
+            "specialist"
+          ]
+        },
+        {
+          "id": "pharmacy",
+          "name": "Medical shop",
+          "te": "మెడికల్ షాప్",
+          "aka": [
+            "pharmacy",
+            "medicals",
+            "chemist",
+            "medicine",
+            "medical"
+          ]
+        },
+        {
+          "id": "optical",
+          "name": "Optical shop",
+          "te": "కళ్లద్దాల దుకాణం",
+          "aka": [
+            "optical",
+            "glasses",
+            "spectacles",
+            "eye"
+          ]
+        },
+        {
+          "id": "diagnostics",
+          "name": "Lab and diagnostics",
+          "te": "ల్యాబ్",
+          "aka": [
+            "lab",
+            "scan",
+            "xray",
+            "blood test"
+          ]
+        },
+        {
+          "id": "dentist",
+          "name": "Dentist",
+          "te": "దంత వైద్యుడు",
+          "aka": [
+            "dental",
+            "teeth"
+          ]
+        },
+        {
+          "id": "vet",
+          "name": "Veterinary",
+          "te": "పశు వైద్యం",
+          "aka": [
+            "vet",
+            "animal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eat",
+      "name": "Eat and drink",
+      "te": "తినుబండారాలు",
+      "children": [
+        {
+          "id": "tiffin",
+          "name": "Tiffin centre",
+          "te": "టిఫిన్ సెంటర్",
+          "aka": [
+            "tiffins",
+            "breakfast",
+            "idli",
+            "dosa",
+            "vada",
+            "puri"
+          ]
+        },
+        {
+          "id": "restaurant",
+          "name": "Restaurant and hotel",
+          "te": "హోటల్",
+          "aka": [
+            "hotel",
+            "meals",
+            "biryani",
+            "dhaba",
+            "fast food",
+            "food"
+          ]
+        },
+        {
+          "id": "sweets",
+          "name": "Sweet house",
+          "te": "స్వీట్ షాప్",
+          "aka": [
+            "sweets",
+            "mithai",
+            "snacks",
+            "hot chips"
+          ]
+        },
+        {
+          "id": "bakery",
+          "name": "Bakery",
+          "te": "బేకరీ",
+          "aka": [
+            "cake",
+            "bakery",
+            "biscuits"
+          ]
+        },
+        {
+          "id": "cafe",
+          "name": "Cafe and juice",
+          "te": "కేఫ్",
+          "aka": [
+            "coffee",
+            "tea",
+            "chai",
+            "juice",
+            "ice cream",
+            "hangout"
+          ]
+        },
+        {
+          "id": "bar",
+          "name": "Bar and restaurant",
+          "te": "బార్",
+          "aka": [
+            "bar",
+            "pub",
+            "drinks"
+          ]
+        },
+        {
+          "id": "wineshop",
+          "name": "Wine shop",
+          "te": "వైన్ షాప్",
+          "aka": [
+            "wines",
+            "liquor",
+            "alcohol"
+          ]
+        },
+        {
+          "id": "teastall",
+          "name": "Tea stall",
+          "te": "టీ స్టాల్",
+          "aka": [
+            "tea",
+            "chai",
+            "tea shop",
+            "tea stall"
+          ]
+        },
+        {
+          "id": "juice",
+          "name": "Juice shop",
+          "te": "జ్యూస్ షాప్",
+          "aka": [
+            "juice",
+            "fruit juice",
+            "sugarcane",
+            "shake"
+          ]
+        },
+        {
+          "id": "icecream",
+          "name": "Ice cream shop",
+          "te": "ఐస్ క్రీమ్",
+          "aka": [
+            "ice cream",
+            "kulfi",
+            "gelato"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily",
+      "name": "Daily needs",
+      "te": "నిత్యావసరాలు",
+      "children": [
+        {
+          "id": "supermarket",
+          "name": "Supermarket",
+          "te": "సూపర్ మార్కెట్",
+          "aka": [
+            "mart",
+            "reliance",
+            "more",
+            "dmart",
+            "grocery"
+          ]
+        },
+        {
+          "id": "kirana",
+          "name": "Kirana shop",
+          "te": "కిరాణా",
+          "aka": [
+            "grocery",
+            "provision",
+            "general"
+          ]
+        },
+        {
+          "id": "vegetables",
+          "name": "Vegetable market",
+          "te": "కూరగాయల మార్కెట్",
+          "aka": [
+            "vegetables",
+            "rythu bazar",
+            "fruits",
+            "market"
+          ]
+        },
+        {
+          "id": "chicken",
+          "name": "Chicken centre",
+          "te": "చికెన్ సెంటర్",
+          "aka": [
+            "chicken",
+            "poultry",
+            "broiler"
+          ]
+        },
+        {
+          "id": "mutton",
+          "name": "Mutton centre",
+          "te": "మటన్ సెంటర్",
+          "aka": [
+            "mutton",
+            "goat",
+            "meat"
+          ]
+        },
+        {
+          "id": "fish",
+          "name": "Fish centre",
+          "te": "చేపల మార్కెట్",
+          "aka": [
+            "fish",
+            "seafood",
+            "prawns"
+          ]
+        },
+        {
+          "id": "general",
+          "name": "General store and stationery",
+          "te": "జనరల్ స్టోర్",
+          "aka": [
+            "stationery",
+            "books",
+            "pens",
+            "general store",
+            "xerox"
+          ]
+        },
+        {
+          "id": "dairy",
+          "name": "Milk and dairy",
+          "te": "పాల కేంద్రం",
+          "aka": [
+            "milk",
+            "curd",
+            "dairy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "name": "Shopping",
+      "te": "షాపింగ్",
+      "children": [
+        {
+          "id": "mall",
+          "name": "Mall and big store",
+          "te": "మాల్",
+          "aka": [
+            "mall",
+            "shopping mall",
+            "department"
+          ]
+        },
+        {
+          "id": "clothes",
+          "name": "Clothes shop",
+          "te": "బట్టల దుకాణం",
+          "aka": [
+            "dress",
+            "garments",
+            "textiles",
+            "sarees",
+            "readymade"
+          ]
+        },
+        {
+          "id": "handloom",
+          "name": "Handloom and powerloom",
+          "te": "చేనేత",
+          "aka": [
+            "saree",
+            "handloom",
+            "powerloom",
+            "fabric",
+            "cloth",
+            "weaver"
+          ]
+        },
+        {
+          "id": "footwear",
+          "name": "Footwear",
+          "te": "చెప్పుల దుకాణం",
+          "aka": [
+            "shoes",
+            "chappals",
+            "sandals"
+          ]
+        },
+        {
+          "id": "tailor",
+          "name": "Tailor",
+          "te": "టైలర్",
+          "aka": [
+            "stitching",
+            "blouse",
+            "tailoring"
+          ]
+        },
+        {
+          "id": "mobile",
+          "name": "Cell point",
+          "te": "సెల్ పాయింట్",
+          "aka": [
+            "mobile",
+            "phone",
+            "recharge",
+            "cell",
+            "accessories"
+          ]
+        },
+        {
+          "id": "jewellery",
+          "name": "Jewellery",
+          "te": "నగల దుకాణం",
+          "aka": [
+            "gold",
+            "silver",
+            "jewelers"
+          ]
+        },
+        {
+          "id": "electronics",
+          "name": "Electronics and appliances",
+          "te": "ఎలక్ట్రానిక్స్",
+          "aka": [
+            "tv",
+            "fridge",
+            "appliance",
+            "computer"
+          ]
+        },
+        {
+          "id": "hardware",
+          "name": "Hardware and paint",
+          "te": "హార్డ్‌వేర్",
+          "aka": [
+            "hardware",
+            "paint",
+            "cement",
+            "plywood",
+            "tools",
+            "sanitary"
+          ]
+        },
+        {
+          "id": "furniture",
+          "name": "Furniture shop",
+          "te": "ఫర్నిచర్",
+          "aka": [
+            "furniture",
+            "sofa",
+            "bed",
+            "wardrobe",
+            "interiors"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "learn",
+      "name": "Schools and colleges",
+      "te": "విద్య",
+      "children": [
+        {
+          "id": "school",
+          "name": "School",
+          "te": "పాఠశాల",
+          "aka": [
+            "schools",
+            "kindergarten",
+            "primary"
+          ]
+        },
+        {
+          "id": "college",
+          "name": "College",
+          "te": "కళాశాల",
+          "aka": [
+            "colleges",
+            "university",
+            "degree",
+            "junior college",
+            "polytechnic",
+            "engineering"
+          ]
+        },
+        {
+          "id": "library",
+          "name": "Library",
+          "te": "గ్రంథాలయం",
+          "aka": [
+            "books",
+            "reading room",
+            "study"
+          ]
+        },
+        {
+          "id": "driving",
+          "name": "Driving school",
+          "te": "డ్రైవింగ్ స్కూల్",
+          "aka": [
+            "driving",
+            "licence",
+            "license",
+            "rto"
+          ]
+        },
+        {
+          "id": "coaching",
+          "name": "Coaching centre",
+          "te": "కోచింగ్ సెంటర్",
+          "aka": [
+            "coaching",
+            "tuition",
+            "institute",
+            "training"
+          ]
+        },
+        {
+          "id": "computer-institute",
+          "name": "Computer institute",
+          "te": "కంప్యూటర్ ఇన్‌స్టిట్యూట్",
+          "aka": [
+            "computer",
+            "typing",
+            "tally",
+            "dtp",
+            "it training"
+          ]
+        },
+        {
+          "id": "tuition",
+          "name": "Tuition centre",
+          "te": "ట్యూషన్",
+          "aka": [
+            "tuition",
+            "home tuition",
+            "classes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "move",
+      "name": "Travel and stay",
+      "te": "ప్రయాణం",
+      "children": [
+        {
+          "id": "busstand",
+          "name": "Bus stand",
+          "te": "బస్టాండ్",
+          "aka": [
+            "bus",
+            "tgsrtc",
+            "rtc",
+            "depot"
+          ]
+        },
+        {
+          "id": "autostand",
+          "name": "Auto stand",
+          "te": "ఆటో స్టాండ్",
+          "aka": [
+            "auto",
+            "villages",
+            "autorickshaw",
+            "jeep"
+          ]
+        },
+        {
+          "id": "fuel",
+          "name": "Petrol bunk",
+          "te": "పెట్రోల్ బంక్",
+          "aka": [
+            "petrol",
+            "diesel",
+            "fuel",
+            "gas"
+          ]
+        },
+        {
+          "id": "rental-vehicle",
+          "name": "Vehicle rental",
+          "te": "వాహనాల అద్దె",
+          "aka": [
+            "car rental",
+            "bike rental",
+            "travels",
+            "taxi",
+            "cab"
+          ]
+        },
+        {
+          "id": "lodge",
+          "name": "Lodge and stay",
+          "te": "లాడ్జి",
+          "aka": [
+            "lodge",
+            "rooms",
+            "guest house",
+            "stay",
+            "accommodation"
+          ]
+        },
+        {
+          "id": "busstop",
+          "name": "Bus stop",
+          "te": "బస్ స్టాప్",
+          "aka": [
+            "bus stop",
+            "stop"
+          ]
+        },
+        {
+          "id": "taxi",
+          "name": "Taxi stand",
+          "te": "టాక్సీ స్టాండ్",
+          "aka": [
+            "taxi",
+            "cab",
+            "ola",
+            "uber"
+          ]
+        },
+        {
+          "id": "railway",
+          "name": "Railway",
+          "te": "రైల్వే",
+          "aka": [
+            "railway",
+            "train",
+            "station"
+          ]
+        },
+        {
+          "id": "parking",
+          "name": "Parking",
+          "te": "పార్కింగ్",
+          "aka": [
+            "parking",
+            "car park"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "out",
+      "name": "Out and about",
+      "te": "విహారం",
+      "children": [
+        {
+          "id": "park",
+          "name": "Park and garden",
+          "te": "పార్క్",
+          "aka": [
+            "garden",
+            "walk",
+            "playground",
+            "lake",
+            "tank"
+          ]
+        },
+        {
+          "id": "gym",
+          "name": "Gym",
+          "te": "జిమ్",
+          "aka": [
+            "fitness",
+            "workout",
+            "yoga",
+            "sports"
+          ]
+        },
+        {
+          "id": "cinema",
+          "name": "Cinema hall",
+          "te": "సినిమా థియేటర్",
+          "aka": [
+            "theatre",
+            "movie",
+            "talkies",
+            "multiplex"
+          ]
+        },
+        {
+          "id": "temple",
+          "name": "Temple",
+          "te": "దేవాలయం",
+          "aka": [
+            "gudi",
+            "mandir",
+            "god"
+          ]
+        },
+        {
+          "id": "mosque",
+          "name": "Mosque",
+          "te": "మసీదు",
+          "aka": [
+            "masjid",
+            "dargah"
+          ]
+        },
+        {
+          "id": "church",
+          "name": "Church",
+          "te": "చర్చి",
+          "aka": [
+            "prayer"
+          ]
+        },
+        {
+          "id": "function-hall",
+          "name": "Function hall",
+          "te": "ఫంక్షన్ హాల్",
+          "aka": [
+            "marriage hall",
+            "kalyana mandapam",
+            "banquet",
+            "community hall"
+          ]
+        },
+        {
+          "id": "playground",
+          "name": "Playground",
+          "te": "ఆట స్థలం",
+          "aka": [
+            "playground",
+            "ground",
+            "sports ground",
+            "cricket",
+            "stadium"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "name": "Services",
+      "te": "సేవలు",
+      "children": [
+        {
+          "id": "barber",
+          "name": "Barber and salon",
+          "te": "సెలూన్",
+          "aka": [
+            "salon",
+            "hair",
+            "haircut",
+            "beauty parlour",
+            "parlour"
+          ]
+        },
+        {
+          "id": "tent-sound",
+          "name": "DJ sound and tent house",
+          "te": "టెంట్ హౌస్",
+          "aka": [
+            "dj",
+            "sound",
+            "speakers",
+            "mic",
+            "tenthouse",
+            "tent",
+            "rental",
+            "chairs",
+            "decoration"
+          ]
+        },
+        {
+          "id": "repair",
+          "name": "Repair and workshop",
+          "te": "మరమ్మతులు",
+          "aka": [
+            "mechanic",
+            "garage",
+            "service centre",
+            "puncture",
+            "electrician",
+            "plumber"
+          ]
+        },
+        {
+          "id": "courier",
+          "name": "Courier and printing",
+          "te": "కొరియర్",
+          "aka": [
+            "courier",
+            "xerox",
+            "flex",
+            "printing",
+            "photo studio"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "Professional and financial",
+      "te": "వృత్తి సేవలు",
+      "children": [
+        {
+          "id": "ca",
+          "name": "CA and accounting",
+          "te": "సీఏ",
+          "aka": [
+            "ca",
+            "chartered accountant",
+            "tax",
+            "gst",
+            "audit",
+            "accountant"
+          ]
+        },
+        {
+          "id": "legal",
+          "name": "Legal office",
+          "te": "న్యాయవాది",
+          "aka": [
+            "lawyer",
+            "advocate",
+            "notary",
+            "legal"
+          ]
+        },
+        {
+          "id": "realestate",
+          "name": "Real estate office",
+          "te": "రియల్ ఎస్టేట్",
+          "aka": [
+            "real estate",
+            "plots",
+            "property",
+            "broker",
+            "realtor"
+          ]
+        },
+        {
+          "id": "travel-agency",
+          "name": "Travel agency",
+          "te": "ట్రావెల్స్",
+          "aka": [
+            "travel",
+            "tickets",
+            "tours",
+            "visa"
+          ]
+        },
+        {
+          "id": "insurance",
+          "name": "Insurance office",
+          "te": "ఇన్సూరెన్స్",
+          "aka": [
+            "insurance",
+            "lic",
+            "policy"
+          ]
+        },
+        {
+          "id": "finance",
+          "name": "Finance and loans",
+          "te": "ఫైనాన్స్",
+          "aka": [
+            "finance",
+            "loan",
+            "gold loan",
+            "chit",
+            "microfinance"
+          ]
+        },
+        {
+          "id": "isp",
+          "name": "Internet provider",
+          "te": "ఇంటర్నెట్",
+          "aka": [
+            "internet",
+            "broadband",
+            "fibre",
+            "wifi",
+            "isp",
+            "cable"
+          ]
+        },
+        {
+          "id": "consultancy",
+          "name": "Consultancy",
+          "te": "కన్సల్టెన్సీ",
+          "aka": [
+            "consultancy",
+            "consulting",
+            "agency",
+            "services"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "auto",
+      "name": "Vehicles",
+      "te": "వాహనాలు",
+      "children": [
+        {
+          "id": "car-service",
+          "name": "Car service centre",
+          "te": "కార్ సర్వీస్",
+          "aka": [
+            "car",
+            "service",
+            "garage",
+            "car wash"
+          ]
+        },
+        {
+          "id": "bike-repair",
+          "name": "Bike repair",
+          "te": "బైక్ రిపేర్",
+          "aka": [
+            "bike",
+            "two wheeler",
+            "motorcycle",
+            "mechanic"
+          ]
+        },
+        {
+          "id": "showroom",
+          "name": "Vehicle showroom",
+          "te": "షోరూమ్",
+          "aka": [
+            "showroom",
+            "dealer",
+            "car dealer",
+            "bike dealer"
+          ]
+        },
+        {
+          "id": "tyres",
+          "name": "Tyre shop",
+          "te": "టైర్ షాప్",
+          "aka": [
+            "tyre",
+            "tire",
+            "puncture",
+            "wheel"
+          ]
+        },
+        {
+          "id": "battery",
+          "name": "Battery shop",
+          "te": "బ్యాటరీ",
+          "aka": [
+            "battery",
+            "inverter",
+            "ups"
+          ]
+        },
+        {
+          "id": "ev-charging",
+          "name": "EV charging",
+          "te": "ఈవీ ఛార్జింగ్",
+          "aka": [
+            "ev",
+            "charging",
+            "electric vehicle"
+          ]
+        }
+      ]
+    }
+  ]
+}
