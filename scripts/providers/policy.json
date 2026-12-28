@@ -1,6 +1,7 @@
 {
   "_note": "Per-source storage and export rules. A record is only exported if every source on it allows export. Edit with care: these reflect each provider's terms, not preferences.",
   "osm": { "label": "OpenStreetMap contributors", "licence": "ODbL-1.0", "url": "https://www.openstreetmap.org/copyright", "store": true, "export": true, "attribution_required": true, "share_alike": true },
+  "overture": { "label": "Overture Maps Foundation", "licence": "CDLA-Permissive-2.0", "url": "https://docs.overturemaps.org/guides/places/", "store": true, "export": true, "attribution_required": true },
   "manual": { "label": "Thovva admin survey", "licence": "owner-defined", "store": true, "export": true, "attribution_required": false },
   "community": { "label": "Thovva community, admin approved", "licence": "owner-defined", "store": true, "export": true, "attribution_required": false },
   "google_places": { "label": "Google Places", "licence": "Google Maps Platform Terms", "store": false, "export": false, "store_ids_only": true, "must_display_on_google_map": true, "status": "not implemented: needs billing key, see README" },
