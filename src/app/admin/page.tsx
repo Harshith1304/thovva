@@ -181,27 +181,39 @@ export default function AdminPage() {
     setMsg(null);
     const payload = validImportRows.map((r) => ({
       kind: r.kind,
-      name: r.name,
-      name_te: r.te || null,
+      name: r.name.slice(0, 120),
+      name_te: r.te ? r.te.slice(0, 120) : null,
       category: r.kind === "place" ? r.cat : null,
-      nagar: r.nagar || null,
-      address: r.address || null,
-      phone: r.phone || null,
-      hours: r.hours || null,
-      source_url: r.sourceUrl || null,
+      nagar: r.nagar ? r.nagar.slice(0, 80) : null,
+      address: r.address ? r.address.slice(0, 240) : null,
+      phone: r.phone ? r.phone.slice(0, 40) : null,
+      hours: r.hours ? r.hours.slice(0, 160) : null,
+      source_url: r.sourceUrl ? r.sourceUrl.slice(0, 500) : null,
       submitted_by: user?.id ?? null,
       lat: r.lat,
       lng: r.lng,
       status: "approved",
       reviewed_at: new Date().toISOString(),
     }));
-    const { error } = await supabase.from("submissions").insert(payload);
+    const CHUNK = 100;
+    let inserted = 0;
+    for (let i = 0; i < payload.length; i += CHUNK) {
+      const slice = payload.slice(i, i + CHUNK);
+      setMsg({ text: `Publishing ${inserted} / ${payload.length}...`, kind: "info" });
+      const { error } = await supabase.from("submissions").insert(slice);
+      if (error) {
+        setImporting(false);
+        setMsg({ text: `Published ${inserted} of ${payload.length}, then stopped: ${error.message}`, kind: "err" });
+        if (inserted > 0) { invalidateTownCache(); await refreshTown(true); load(); }
+        return;
+      }
+      inserted += slice.length;
+    }
     setImporting(false);
-    if (error) { setMsg({ text: `Bulk import failed: ${error.message}`, kind: "err" }); return; }
     invalidateTownCache();
     await refreshTown(true);
     setBulkText("");
-    setMsg({ text: `Published ${payload.length} places live immediately!`, kind: "ok" });
+    setMsg({ text: `Published ${inserted} places live immediately!`, kind: "ok" });
     load();
   }
 
@@ -211,6 +223,7 @@ export default function AdminPage() {
     const reader = new FileReader();
     reader.onload = () => setBulkText(String(reader.result || ""));
     reader.readAsText(f);
+    e.target.value = "";
   }
 
   const dupPairs = useMemo(() => (town && section === "duplicates" ? findDuplicates(town.places) : []), [town, section]);
@@ -533,8 +546,8 @@ export default function AdminPage() {
 
           <div className="filter-line">
             <label className="btn quiet sm" style={{ cursor: "pointer" }}>
-              <IconUpload size={14} /> Upload .csv / .geojson
-              <input type="file" accept=".csv,.tsv,.txt,.geojson,.json" hidden onChange={handleFileUpload} />
+              <IconUpload size={14} /> Upload .csv / .geojson / .geojsonseq
+              <input type="file" accept=".csv,.tsv,.txt,.geojson,.geojsonseq,.json" hidden onChange={handleFileUpload} />
             </label>
             <button type="button" className="btn quiet sm" onClick={() => setBulkText(SAMPLE_CSV)}>Load example CSV</button>
           </div>
@@ -581,6 +594,11 @@ export default function AdminPage() {
                   </tbody>
                 </table>
               </div>
+              {importRows.length > 100 && (
+                <p className="muted" style={{ fontSize: "0.85rem" }}>
+                  Showing first 100 rows in preview — clicking Publish imports all <b>{validImportRows.length}</b> valid rows in safe batches of 100.
+                </p>
+              )}
             </>
           )}
         </div>
