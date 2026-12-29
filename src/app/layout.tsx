@@ -22,7 +22,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Header />
         <main className="page">{children}</main>
-        <footer className="site-footer"><div className="inner">Thovva is a community guide to Sircilla. Map data from OpenStreetMap contributors. Hours and details are reported by residents, so call ahead for anything important.</div></footer>
+        <footer className="site-footer">
+          <div className="inner">
+            <span>Thovva (<span className="te" lang="te">తొవ్వ</span>) is a community guide to Sircilla. Hours and details are updated by residents — call ahead for urgent visits.</span>
+            <span>Map data: OpenStreetMap contributors &amp; Overture Maps (when imported).</span>
+          </div>
+        </footer>
       </body>
     </html>
   );

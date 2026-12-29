@@ -4,9 +4,17 @@ import type { Town } from "@/types";
 import { fetchRemote, mergeTown } from "./remote";
 
 let promise: Promise<Town> | null = null;
-export function loadTown(): Promise<Town> {
-  if (!promise) {
-    promise = Promise.all([fetch("/data/town.json").then((r) => r.json() as Promise<Town>), fetchRemote()]).then(([t, r]) => mergeTown(t, r));
+
+export function invalidateTownCache() {
+  promise = null;
+}
+
+export function loadTown(force = false): Promise<Town> {
+  if (!promise || force) {
+    promise = Promise.all([
+      fetch("/data/town.json").then((r) => r.json() as Promise<Town>),
+      fetchRemote(),
+    ]).then(([t, r]) => mergeTown(t, r));
     promise.catch(() => { promise = null; });
   }
   return promise;

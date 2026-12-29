@@ -6,6 +6,7 @@
     "build": "next build",
     "start": "next start",
     "data:osm": "node scripts/import-osm.mjs",
+    "data:overture": "node scripts/import-overture.mjs",
     "data:build": "node scripts/build-data.mjs",
     "typecheck": "tsc --noEmit",
     "data:test": "node scripts/dev/test-pipeline.mjs",

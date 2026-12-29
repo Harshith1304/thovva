@@ -26,14 +26,24 @@ for (const f of ["build-imported.jsonl", "build-invalid.jsonl", "build-skipped.j
 const logTo = (f, o) => appendFileSync(logFile(f), JSON.stringify(o) + "\n");
 
 const rawPath = existsSync(join(CACHE_DIR, "osm-raw.json")) ? join(CACHE_DIR, "osm-raw.json") : "scripts/.osm-raw.json";
-const raw = read(rawPath, { meta: {}, elements: [] });
-if (!raw.elements.length) console.warn("No OSM data found. Run  npm run data:osm  first (continuing with manual data only).");
+let raw = read(rawPath, { meta: {}, elements: [] });
+if (!raw.elements.length && existsSync("scripts/.osm-cache.json")) {
+  const legacy = read("scripts/.osm-cache.json", {});
+  const seen = new Map();
+  for (const list of Object.values(legacy)) {
+    if (Array.isArray(list)) for (const e of list) if (e?.type && e?.id) seen.set(`${e.type}/${e.id}`, e);
+  }
+  raw = { meta: { mode: "legacy-cache", builtAt: new Date().toISOString() }, elements: [...seen.values()] };
+  console.log(`Loaded ${raw.elements.length} unique elements from scripts/.osm-cache.json`);
+}
+if (!raw.elements.length) console.warn("No OSM data found. Run  npm run data:osm  first (continuing with Overture/manual data only).");
+const overtureRaw = read(join(CACHE_DIR, "overture-raw.json"), { meta: {}, records: [] });
 const retrieved = (raw.meta?.oldestJob || new Date().toISOString()).slice(0, 10);
 const today = new Date().toISOString().slice(0, 10);
 
 const toSlug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const centre = (e) => (e.lat != null ? { lat: e.lat, lng: e.lon } : e.center ? { lat: e.center.lat, lng: e.center.lon } : null);
-const src = (source, id) => ({ source, id, licence: POLICY[source]?.licence ?? "unknown", ...(source === "osm" ? { retrieved } : {}) });
+const src = (source, id, ret) => ({ source, id, licence: POLICY[source]?.licence ?? "unknown", ...(ret ? { retrieved: ret } : source === "osm" ? { retrieved } : {}) });
 const KEEP_UNNAMED = new Set(["bank", "busstop", "busstand", "autostand", "taxi", "fuel", "ev-charging", "hospital", "clinic", "pharmacy", "school", "college", "police", "govt-office", "revenue", "collectorate", "electricity", "welfare", "municipal", "fire-station", "court", "postoffice", "ration", "railway", "temple", "mosque", "church", "park", "playground", "function-hall", "cinema"]);
 
 const invalid = [], skipped = {}, skipSamples = [];
@@ -77,6 +87,18 @@ for (const e of raw.elements) {
   });
 }
 
+// ---- 1b. Overture Maps Places (optional open dataset, CDLA-Permissive-2.0) ----------------------------------
+const overtureRecords = [];
+for (const p of overtureRaw.records || []) {
+  if (!p.name || !parentOf[p.cat]) { reject(p.id || "(overture)", `overture_bad_category:${p.cat}`); continue; }
+  if (!validCoord(p.lat, p.lng)) { reject(p.id || p.name, "overture_bad_coordinates"); continue; }
+  overtureRecords.push({
+    id: p.id, name: p.name, cat: p.cat, parent: parentOf[p.cat], lat: p.lat, lng: p.lng,
+    address: p.address, phone: p.phone, website: p.website,
+    source: "overture", sources: [src("overture", p.id, p.retrieved || today)], verification: "source-derived", updated: p.retrieved || today,
+  });
+}
+
 // ---- 2. Manual layers (admin survey) -------------------------------------------------------------------------
 function parseCsv(text) {
   const rows = []; let row = [], cell = "", q = false;
@@ -113,7 +135,7 @@ osmRecords = osmRecords.filter((r) => !replaces.includes(r.id));
 const cov = CFG.expanded_bbox;
 const validateHours = (h) => { try { new OpeningHours(h); return true; } catch { return false; } };
 let records = [];
-for (const r of [...osmRecords, ...manualRecords]) {
+for (const r of [...osmRecords, ...overtureRecords, ...manualRecords]) {
   if (!inBBox(r.lat, r.lng, cov, 0.002)) { reject(r.id, "outside_coverage", { name: r.name, lat: r.lat, lng: r.lng }); continue; }
   if (r.hours && !validateHours(r.hours)) { logTo("build-invalid.jsonl", { id: r.id, reason: "invalid_opening_hours_dropped", hours: r.hours }); r.hours = undefined; }
   if (r.website && !/^https?:\/\//i.test(r.website)) r.website = /^[\w-]+(\.[\w-]+)+/.test(r.website) ? `https://${r.website}` : undefined;
@@ -160,7 +182,14 @@ const town = {
   nagars: nagarsOut.map(({ osm, ...n }) => n), landmarks: landmarksOut, places: records,
 };
 writeFileSync(join(OUT_DIR, "town.json"), JSON.stringify(town));
-writeFileSync(join(OUT_DIR, "streets.json"), JSON.stringify([...streets.values()].filter(inCov).sort((a, b) => a.name.localeCompare(b.name))));
+const streetsOut = [...streets.values()].filter(inCov).sort((a, b) => a.name.localeCompare(b.name));
+const streetsPath = join(OUT_DIR, "streets.json");
+if (streetsOut.length > 0 || !existsSync(streetsPath)) {
+  const existingCount = existsSync(streetsPath) ? (read(streetsPath, []).length || 0) : 0;
+  if (raw.meta?.mode !== "legacy-cache" || streetsOut.length >= existingCount) {
+    writeFileSync(streetsPath, JSON.stringify(streetsOut));
+  }
+}
 
 const count = (arr, f) => arr.reduce((m, x) => { const k = f(x); m[k] = (m[k] || 0) + 1; return m; }, {});
 const report = {

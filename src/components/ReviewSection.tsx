@@ -12,7 +12,7 @@ export default function ReviewSection({ placeId, lat, lng }: { placeId: string; 
   const [list, setList] = useState<Review[]>([]);
   const [rating, setRating] = useState(5);
   const [body, setBody] = useState("");
-  const [msg, setMsg] = useState("");
+  const [msg, setMsg] = useState<{ text: string; kind: "ok" | "err" } | null>(null);
   const [busy, setBusy] = useState(false);
 
   const load = useCallback(async () => {
@@ -29,11 +29,12 @@ export default function ReviewSection({ placeId, lat, lng }: { placeId: string; 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!supabase || !user) return;
-    if (body.trim().length < 10) { setMsg("Write at least 10 characters so the review helps someone."); return; }
-    setBusy(true); setMsg("");
+    if (body.trim().length < 10) { setMsg({ text: "Write at least 10 characters so your review helps others.", kind: "err" }); return; }
+    setBusy(true); setMsg(null);
     const { error } = await supabase.from("reviews").upsert({ place_id: placeId, user_id: user.id, author: displayName(user), rating, body: body.trim() }, { onConflict: "place_id,user_id" });
     setBusy(false);
-    if (error) setMsg("Could not post your review. Try again."); else { setBody(""); setMsg("Review posted."); load(); }
+    if (error) setMsg({ text: "Could not post your review. Try again.", kind: "err" });
+    else { setBody(""); setMsg({ text: "Review posted.", kind: "ok" }); load(); }
   }
 
   async function vote(r: Review, value: 1 | -1) {
@@ -48,34 +49,64 @@ export default function ReviewSection({ placeId, lat, lng }: { placeId: string; 
 
   return (
     <div>
-      <p className="muted" style={{ marginBottom: "0.8rem" }}>{avg ? `${avg} out of 5 from ${list.length} ${list.length === 1 ? "review" : "reviews"} on Thovva.` : "No reviews here yet."} You can also <a href={gmapsPlace({ lat, lng })} target="_blank" rel="noopener noreferrer">rate on Google Maps</a>.</p>
+      <div className="review-summary">
+        <div>
+          <div className="review-score">{avg ?? "—"}</div>
+          <div className="stars" style={{ fontSize: "0.95rem" }}>
+            {avg ? "★".repeat(Math.round(Number(avg))) + "☆".repeat(5 - Math.round(Number(avg))) : "No ratings yet"}
+          </div>
+        </div>
+        <div className="muted" style={{ fontSize: "0.92rem" }}>
+          {list.length > 0 ? `Based on ${list.length} community ${list.length === 1 ? "review" : "reviews"} on Thovva.` : "Be the first local to review this place."}
+          <br />
+          You can also <a href={gmapsPlace({ lat, lng })} target="_blank" rel="noopener noreferrer">view ratings on Google Maps</a>.
+        </div>
+      </div>
 
-      {!configured ? <p className="msg">Reviews switch on once the site is connected to its database.</p>
-        : !user ? <p className="msg"><Link href={`/login?next=/p/${placeId}`}>Sign in</Link> to write a review or vote.</p>
-        : (
-          <form className="form" onSubmit={submit}>
-            <div className="field"><label htmlFor="rt">Your rating</label>
-              <select id="rt" className="input" value={rating} onChange={(e) => setRating(+e.target.value)}>{[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n} out of 5</option>)}</select></div>
-            <div className="field"><label htmlFor="rb">Your review</label><textarea id="rb" className="input" value={body} onChange={(e) => setBody(e.target.value)} maxLength={1500} placeholder="What was good, what to know before going" /><small>Posting again replaces your earlier review.</small></div>
-            <div><button className="btn" disabled={busy}>Post review</button></div>
-            {msg && <p className="msg" role="status">{msg}</p>}
-          </form>
-        )}
+      {!configured ? (
+        <p className="msg info">Reviews switch on once the site is connected to Supabase.</p>
+      ) : !user ? (
+        <p className="msg info"><Link href={`/login?next=/p/${placeId}`}>Sign in</Link> to write a review or vote on helpful ones.</p>
+      ) : (
+        <form className="card form" style={{ maxWidth: 620, marginBottom: "1.2rem" }} onSubmit={submit}>
+          <div className="field">
+            <label>Your rating</label>
+            <div className="star-picker" role="radiogroup" aria-label="Rating">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <button key={n} type="button" className={`star-btn${rating >= n ? " on" : ""}`} aria-pressed={rating === n} aria-label={`${n} out of 5`} onClick={() => setRating(n)}>
+                  ★
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="field">
+            <label htmlFor="rb">Your review</label>
+            <textarea id="rb" className="input" value={body} onChange={(e) => setBody(e.target.value)} maxLength={1500} placeholder="How was the service, prices, or wait time?" />
+            <small>Posting again updates your earlier review.</small>
+          </div>
+          <div><button className="btn primary" disabled={busy}>{busy ? "Posting..." : "Post review"}</button></div>
+          {msg && <p className={`msg ${msg.kind}`} role="status">{msg.text}</p>}
+        </form>
+      )}
 
-      <div style={{ marginTop: "1rem" }}>
+      <div>
         {sorted.map((r) => {
           const mine = user ? r.review_votes.find((v) => v.user_id === user.id)?.value : 0;
           return (
             <article className="review" key={r.id}>
               <div className="votes">
                 <button aria-label="Helpful" className={mine === 1 ? "on" : ""} onClick={() => vote(r, 1)} disabled={!user}>+</button>
-                <span aria-label="Score">{score(r)}</span>
+                <span aria-label="Score" style={{ fontSize: "0.85rem", fontWeight: 650 }}>{score(r)}</span>
                 <button aria-label="Not helpful" className={mine === -1 ? "on" : ""} onClick={() => vote(r, -1)} disabled={!user}>−</button>
               </div>
               <div>
-                <div><span className="stars" aria-label={`${r.rating} out of 5`}>{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</span> <b>{r.author}</b> <span className="muted">{new Date(r.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span></div>
-                <p>{r.body}</p>
-                {user?.id === r.user_id && <button className="icon-btn" onClick={() => remove(r)}>Delete</button>}
+                <div style={{ display: "flex", alignItems: "center", gap: "0.55rem", flexWrap: "wrap", marginBottom: "0.25rem" }}>
+                  <span className="stars" aria-label={`${r.rating} out of 5`}>{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</span>
+                  <b>{r.author}</b>
+                  <span className="muted" style={{ fontSize: "0.84rem" }}>{new Date(r.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>
+                </div>
+                <p style={{ maxWidth: "65ch" }}>{r.body}</p>
+                {user?.id === r.user_id && <button className="icon-btn" style={{ marginTop: "0.55rem" }} onClick={() => remove(r)}>Delete</button>}
               </div>
             </article>
           );
